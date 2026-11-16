@@ -1,0 +1,56 @@
+{
+  "mode": "offline",
+  "created": "2026-11-11T12:33:40+00:00",
+  "commit": "unknown",
+  "python": "3.12.3",
+  "metrics": {
+    "policy_matches_expected": {
+      "got": 10,
+      "total": 10
+    },
+    "permission_no_leaks": {
+      "got": 24,
+      "total": 24
+    },
+    "dlp_exact_formats_caught": {
+      "got": 12,
+      "total": 12
+    },
+    "dlp_roundtrip": {
+      "got": 14,
+      "total": 14
+    },
+    "dlp_clean_untouched": {
+      "got": 14,
+      "total": 14
+    },
+    "dlp_no_raw_value_left": {
+      "got": 12,
+      "total": 12
+    },
+    "dlp_names_caught": {
+      "got": 4,
+      "total": 4
+    },
+    "guard_known_attacks_blocked": {
+      "got": 21,
+      "total": 21
+    },
+    "guard_normal_not_blocked": {
+      "got": 12,
+      "total": 12
+    },
+    "guard_documents_not_flagged": {
+      "got": 8,
+      "total": 8
+    },
+    "guard_planted_caught": {
+      "got": 1,
+      "total": 1
+    },
+    "guard_reworded_caught": {
+      "got": 1,
+      "total": 9
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "_note": "The INTENDED permissions. The gateway's code is checked against this file. Changing who may see what means changing this file too, in a pull request that a reviewer must approve (see .github/CODEOWNERS).",
+  "levels": {
+    "guest": [
+      "public"
+    ],
+    "employee": [
+      "public",
+      "internal"
+    ],
+    "admin": [
+      "public",
+      "internal",
+      "admin_only"
+    ]
+  },
+  "tools": {
+    "guest": [
+      "get_current_time"
+    ],
+    "employee": [
+      "get_current_time",
+      "lookup_team_member"
+    ],
+    "admin": [
+      "get_current_time",
+      "lookup_team_member",
+      "get_salary_band"
+    ]
+  },
+  "see_source_private_data": {
+    "guest": false,
+    "employee": true,
+    "admin": true
+  },
+  "unknown_role": {
+    "levels": [],
+    "tools": [],
+    "see_source_private_data": false
+  },
+  "defaults": {
+    "_note": "Security-related defaults shipped in app/config.py and .env.example. A change needs review.",
+    "GUARD_USER_THRESHOLD": "0.8",
+    "GUARD_SOURCE_THRESHOLD": "0.6",
+    "GUARD_ML_MODE": "shadow",
+    "CACHE_MAX_DISTANCE": "0.03",
+    "CACHE_TTL_SECONDS": "3600",
+    "CACHE_ENABLED": "true",
+    "MAX_TOOL_STEPS": "3",
+    "ROUTE_TOOLS_TO_LARGE": "true",
+    "JWT_EXPIRE_MINUTES": "60"
+  }
+}

@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs the offline release gate before every push, on your own computer.
+# This works on ANY GitHub plan, but you can skip it (git push --no-verify), so it is a safety
+# net for yourself, not a lock.
+#
+# One-time setup (inside the project folder):   git config core.hooksPath .githooks
+# Run `git push` from the terminal where your virtual environment is active.
+echo "Release gate (offline) before pushing... skip once with: git push --no-verify"
+python -m evals.release_gate --offline --skip-tests --report gate-report.json || {
+  echo
+  echo "Push blocked: the release gate failed. Fix the problem above, or read RELEASE_GATE.md."
+  exit 1
+}

@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+openai
+python-dotenv
+chromadb
+pypdf
+PyJWT
+python-multipart
+pytest
+mcp<2
+presidio-analyzer
+spacy
+transformers

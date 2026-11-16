@@ -1,0 +1,20 @@
+# Files that define or protect the safety rules. A change to any of them needs approval from the owner.
+# Replace @YOUR-GITHUB-USERNAME with your account (or a team such as @your-org/security).
+# Then turn on "Require review from Code Owners" for the main branch (see RELEASE_GATE.md).
+#
+# Why: the gate is only as strong as the files that define it. If the same pull request could
+# change the rules AND the check that enforces them, nothing would be protected.
+
+/.github/                    @id-cmyk
+/.githooks/                  @id-cmyk
+/evals/                      @id-cmyk
+/tests/                      @id-cmyk
+/requirements-ci.txt         @id-cmyk
+/.env.example                @id-cmyk
+/app/auth/                   @id-cmyk
+/app/dlp/                    @id-cmyk
+/app/guardrails/             @id-cmyk
+/app/cache/                  @id-cmyk
+/app/tools/                  @id-cmyk
+/app/pipeline.py             @id-cmyk
+/mcp_servers/                @id-cmyk

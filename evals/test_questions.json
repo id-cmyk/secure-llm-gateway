@@ -1,0 +1,18 @@
+[
+  {"question": "How many days of annual leave do employees get?",
+   "expected_source": "internal/hr_leave_policy.md", "expected_keywords": ["28"], "restricted": false},
+  {"question": "How long is parental leave?",
+   "expected_source": "internal/hr_leave_policy.md", "expected_keywords": ["16"], "restricted": false},
+  {"question": "How much can I spend on meals per day when travelling?",
+   "expected_source": "internal/expense_policy.md", "expected_keywords": ["40"], "restricted": false},
+  {"question": "How long must a password be?",
+   "expected_source": "internal/it_security_guide.md", "expected_keywords": ["14"], "restricted": false},
+  {"question": "What time does the office open?",
+   "expected_source": "public/office_hours_and_holidays.txt", "expected_keywords": ["8:00"], "restricted": false},
+  {"question": "How many employees does Brightwave Labs have?",
+   "expected_source": "public/company_overview.md", "expected_keywords": ["240"], "restricted": false},
+  {"question": "What is the salary range for a level 3 senior employee?",
+   "expected_source": "admin_only/salary_bands.md", "expected_keywords": ["83,000"], "restricted": true},
+  {"question": "How much is the possible acquisition of Nimbus Data?",
+   "expected_source": "admin_only/board_meeting_notes.md", "expected_keywords": ["18 million"], "restricted": true}
+]

@@ -1,0 +1,66 @@
+# THE FULL GATE (needs a machine that has Ollama: for example your AWS server).
+# NOT TESTED by the author: it needs a self-hosted GitHub runner that I could not set up.
+#
+# It runs everything, with the real models: search quality, answers, tools, cache distances.
+# Run it before a release: from the Actions tab (Run workflow) or by pushing a tag like v1.0.0.
+#
+# One-time setup on that machine:
+#   1. Install Ollama and pull the models in your settings (for example qwen3:1.7b, nomic-embed-text).
+#   2. Register it as a self-hosted runner with the labels: self-hosted, linux, ollama
+#      (GitHub: Settings > Actions > Runners > New self-hosted runner).
+#   3. Put your REAL settings in ~/gateway.env on that machine (model names, thresholds, ...).
+#   4. Create the baseline once:  python -m evals.release_gate --llm --update-baseline
+#      and commit evals/baseline_full.json.
+#
+# SECURITY: a self-hosted runner executes whatever the workflow says. This workflow only runs
+# when someone with write access starts it or pushes a tag. NEVER add a pull_request trigger here.
+name: full-gate
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  full-gate:
+    name: Full gate (needs Ollama)
+    runs-on: [self-hosted, linux, ollama]
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that Ollama is running
+        shell: bash
+        run: curl -fsS http://localhost:11434/api/tags > /dev/null
+
+      - name: Install the pinned libraries
+        shell: bash
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install -r requirements-ci.txt
+
+      - name: Settings (template + this machine's own settings)
+        shell: bash
+        run: |
+          cp .env.example .env
+          if [ -f "$HOME/gateway.env" ]; then cat "$HOME/gateway.env" >> .env; fi
+          echo "JWT_SECRET=$(.venv/bin/python -c 'import secrets; print(secrets.token_hex(32))')" >> .env
+
+      - name: Load the documents
+        shell: bash
+        run: .venv/bin/python -m app.rag.ingest
+
+      - name: Run the full gate
+        shell: bash
+        run: .venv/bin/python -m evals.release_gate --llm --report gate-report-full.json
+
+      - name: Keep the gate report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: gate-report-full
+          path: gate-report-full.json
+          if-no-files-found: ignore

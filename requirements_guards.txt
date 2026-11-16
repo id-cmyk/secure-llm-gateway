@@ -1,0 +1,5 @@
+# Optional: only needed if you set GUARD_MODEL in .env. Large download (about 1 GB).
+# On Windows/Linux CPU-only, install torch first:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+transformers
+torch

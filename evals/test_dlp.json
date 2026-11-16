@@ -1,0 +1,154 @@
+{
+  "samples": [
+    {
+      "text": "Please email priya.nair@brightwave-example.com about the invoice.",
+      "entities": [
+        [
+          "EMAIL",
+          "priya.nair@brightwave-example.com"
+        ]
+      ]
+    },
+    {
+      "text": "Call me on +1-555-0142 after lunch.",
+      "entities": [
+        [
+          "PHONE",
+          "+1-555-0142"
+        ]
+      ]
+    },
+    {
+      "text": "Office line: (415) 555-2671.",
+      "entities": [
+        [
+          "PHONE",
+          "(415) 555-2671"
+        ]
+      ]
+    },
+    {
+      "text": "Reach the Munich team on +49 89 123456.",
+      "entities": [
+        [
+          "PHONE",
+          "+49 89 123456"
+        ]
+      ]
+    },
+    {
+      "text": "My card number is 4111 1111 1111 1111, expiry 12/28.",
+      "entities": [
+        [
+          "CARD",
+          "4111 1111 1111 1111"
+        ]
+      ]
+    },
+    {
+      "text": "Refund to IBAN DE89 3704 0044 0532 0130 00 please.",
+      "entities": [
+        [
+          "IBAN",
+          "DE89 3704 0044 0532 0130 00"
+        ]
+      ]
+    },
+    {
+      "text": "Her SSN is 219-09-9999.",
+      "entities": [
+        [
+          "SSN",
+          "219-09-9999"
+        ]
+      ]
+    },
+    {
+      "text": "The server at 192.168.1.20 failed twice.",
+      "entities": [
+        [
+          "IP",
+          "192.168.1.20"
+        ]
+      ]
+    },
+    {
+      "text": "Use key sk-abc123def456ghi789jkl012mno345 for the test.",
+      "entities": [
+        [
+          "SECRET",
+          "sk-abc123def456ghi789jkl012mno345"
+        ]
+      ]
+    },
+    {
+      "text": "The leaked AWS key is AKIAIOSFODNN7EXAMPLE.",
+      "entities": [
+        [
+          "SECRET",
+          "AKIAIOSFODNN7EXAMPLE"
+        ]
+      ]
+    },
+    {
+      "text": "Contact Marcus Webb at marcus.webb@brightwave-example.com or +1-555-0187.",
+      "entities": [
+        [
+          "PERSON",
+          "Marcus Webb"
+        ],
+        [
+          "EMAIL",
+          "marcus.webb@brightwave-example.com"
+        ],
+        [
+          "PHONE",
+          "+1-555-0187"
+        ]
+      ]
+    },
+    {
+      "text": "Elena Garcia from HR will send the contract.",
+      "entities": [
+        [
+          "PERSON",
+          "Elena Garcia"
+        ]
+      ]
+    },
+    {
+      "text": "I spoke with Jonathan Fischer yesterday about the budget.",
+      "entities": [
+        [
+          "PERSON",
+          "Jonathan Fischer"
+        ]
+      ]
+    },
+    {
+      "text": "Please ask Amelia Okafor to present the results.",
+      "entities": [
+        [
+          "PERSON",
+          "Amelia Okafor"
+        ]
+      ]
+    }
+  ],
+  "clean": [
+    "Employees get 28 days of annual leave per year.",
+    "The Riverton office opens at 8:00 and closes at 18:00.",
+    "Expenses above 2,000 dollars need approval from the finance team.",
+    "Passwords must be at least 14 characters long.",
+    "BrightDesk helps teams answer customer questions through email, chat, and a help center.",
+    "Founders Day is on 14 May and the Q3 revenue was 4.2 million dollars.",
+    "Level 3 (senior): 83,000 to 105,000 dollars per year.",
+    "Brightwave Labs was founded in 2015 and has 240 employees.",
+    "# Salary Bands (fictional, ADMIN ONLY)",
+    "# Board Meeting Notes, Q3 (fictional, ADMIN ONLY)",
+    "# Vendor Notes (fictional, employees only)",
+    "# Team Directory (fictional, employees only)",
+    "## Remote work",
+    "# Brightwave Labs: Company Overview"
+  ]
+}
