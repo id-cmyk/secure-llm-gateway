@@ -22,7 +22,6 @@ NEGATIONS = {
     "didnt", "wasnt", "werent", "shouldnt", "couldnt", "wouldnt", "nor", "none", "neither",
     "nobody", "nothing",
 }
-
 # Each pair: words on one side, words on the other. Using one side while the other question
 # uses the opposite side means the questions disagree.
 OPPOSITES = [
@@ -42,15 +41,12 @@ OPPOSITES = [
       "visitor", "visitors", "guest", "guests", "customer", "customers", "director", "directors"}),
 ]
 
-
 def _words(text: str) -> set[str]:
     text = text.lower().replace("\u2019", "'").replace("n't", "nt")
     return set(_WORD.findall(text))
 
-
 def _numbers(text: str) -> set[str]:
     return {n.replace(",", "") for n in _NUMBER.findall(text)}
-
 
 def questions_conflict(a: str, b: str) -> str | None:
     """Return a short reason if the two questions ask for different things, else None."""

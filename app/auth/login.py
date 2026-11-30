@@ -10,11 +10,12 @@ from app import config
 from app.auth.passwords import hash_password, verify_password
 from app.auth.users import USERS
 
+# Setup and security helpers
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/login")
-
-# Used when the username does not exist, so a wrong username and a wrong password
-# take the same time. Otherwise attackers could discover which usernames are real.
 _DUMMY_HASH = hash_password("not-a-real-password")
+# Used when the username does not exist, so a wrong username and a wrong password
+# take the same time preventing user enumeration attacks. Otherwise attackers could 
+# discover which usernames are real.
 
 @dataclass
 class User:

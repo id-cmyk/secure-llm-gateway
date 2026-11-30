@@ -1,4 +1,11 @@
-"""The front door: receives a question, returns an answer."""
+"""
+The web service. 
+
+Phase progression 
+Phase 1: POST /chat takes a question and returns an answer
+Phase 2: POST /ask endpoint that returns the answer and its sources
+
+"""
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.security import OAuth2PasswordRequestForm
 from pydantic import BaseModel, Field
@@ -12,10 +19,8 @@ from app.tools.permissions import allowed_tools
 
 app = FastAPI(title="Secure AI Gateway")
 
-
 class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=4000)
-
 
 class ChatResponse(BaseModel):
     request_id: str
@@ -24,7 +29,6 @@ class ChatResponse(BaseModel):
     latency_ms: int
     tier: str | None = None        # small, large, or cache
 
-
 class Source(BaseModel):
     number: int
     source: str
@@ -32,21 +36,17 @@ class Source(BaseModel):
     distance: float
     snippet: str
 
-
 class AskResponse(ChatResponse):
     sources: list[Source]
     warnings: list[str] = []
     cached: bool = False
 
-
 class ToolUse(BaseModel):
     tool: str
     status: str
 
-
 class AgentResponse(ChatResponse):
     tool_calls: list[ToolUse]
-
 
 def _call(fn, question: str, user: User):
     request_id = new_request_id()
@@ -55,11 +55,9 @@ def _call(fn, question: str, user: User):
     except PipelineError as exc:
         raise HTTPException(status_code=exc.status, detail=exc.message)
 
-
 @app.get("/health")
 def health():
     return {"status": "ok"}
-
 
 @app.post("/login")
 def login(form: OAuth2PasswordRequestForm = Depends()):
@@ -70,17 +68,14 @@ def login(form: OAuth2PasswordRequestForm = Depends()):
     log_event("login_ok", username=user.username, role=user.role)
     return {"access_token": create_token(user), "token_type": "bearer"}
 
-
 @app.get("/me")
 def me(user: User = Depends(get_current_user)):
     return {"username": user.username, "role": user.role, "levels": allowed_levels(user.role)}
-
 
 @app.get("/tools")
 def my_tools(user: User = Depends(get_current_user)):
     """Which tools may I use?"""
     return {"role": user.role, "tools": allowed_tools(user.role)}
-
 
 @app.post("/chat", response_model=ChatResponse)
 def chat(req: ChatRequest, user: User = Depends(get_current_user)):
@@ -88,7 +83,6 @@ def chat(req: ChatRequest, user: User = Depends(get_current_user)):
     rid, r = _call(pipeline.chat_plain, req.question, user)
     return ChatResponse(request_id=rid, answer=r["answer"], model=r["model"],
                         latency_ms=r["latency_ms"], tier=r.get("tier"))
-
 
 @app.post("/ask", response_model=AskResponse)
 def ask_documents(req: ChatRequest, user: User = Depends(get_current_user)):
@@ -98,7 +92,6 @@ def ask_documents(req: ChatRequest, user: User = Depends(get_current_user)):
                        latency_ms=r["latency_ms"], tier=r.get("tier"),
                        sources=[Source(**s) for s in r["sources"]],
                        warnings=r["warnings"], cached=r.get("cached", False))
-
 
 @app.post("/agent", response_model=AgentResponse)
 def agent(req: ChatRequest, user: User = Depends(get_current_user)):

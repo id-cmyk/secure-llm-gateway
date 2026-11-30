@@ -1,19 +1,28 @@
 # Secure AI Gateway
 
-## Setup (Phases 1 to 7)
+## Initial Setup
 1. Install Ollama, then:
+download the models through Ollama
    ollama pull qwen3:1.7b
    ollama pull nomic-embed-text
-2. python -m venv .venv
-3. Windows:  .venv\Scripts\activate      Mac/Linux:  source .venv/bin/activate
-4. pip install -r requirements.txt
+2. Create a seperate virtual environment for the project
+   python -m venv .venv
+3. Activate the virtual environment 
+   Windows:  .venv\Scripts\activate      Mac/Linux:  source .venv/bin/activate
+4. Download reuired libraries 
+   pip install -r requirements.txt
    python -m spacy download en_core_web_sm
 5. Make a login secret and put it in .env as JWT_SECRET:
    python -c "import secrets; print(secrets.token_hex(32))"
-6. Load the sample documents:  python -m app.rag.ingest
-7. Start the service:  uvicorn app.main:app --reload
-8. Open http://127.0.0.1:8000/docs, click Authorize, log in, then use POST /ask
-9. Tools: POST /agent (GET /tools shows which tools your role may use)
+6. Load the sample documents:  
+   python -m app.rag.ingest
+7. Start the web service:  
+   uvicorn app.main:app --reload
+8. Open the web interface for the application:
+   http://127.0.0.1:8000/docs, click Authorize, log in, then:
+   use POST /chat to use the normal model 
+   use POST /ask to use the model with RAG
+   use POST /agent to use the model with tools (GET /tools shows which tools your role may use)
 
 ## Demo logins (fake)
 - gina / guest-pass      -> sees public documents only
@@ -25,6 +34,22 @@
 - python -m evals.run_evals        search quality + permission leak check
 - python -m evals.run_evals --llm  same, and checks the model's answers too
 - pip install pytest && pytest -q  tests that run without Ollama
+
+### Phase 1
+- Run qwen3:1.7b model locally via Ollama to create the chat web service.
+
+### Phase 2
+- Use sample documents for the model to retrieve data and answer based on the 
+  user's questions.
+  POST/ask: "What is the salary range for a level 3 employee?"
+  It will probably answer, even though the file is marked admin_only. That is expected. There is no login yet, so the search looks in every folder. This is the exact problem Phase 3 fixes. Phase 3 only needs to say which folders each user may search.
+  ollama pull nomic-embed-text
+  python -m evals.run_evals
+  python -m evals.run_evals --llm
+
+### Phase 3
+- Add permissions based on user's roles (RBAC) to allow or deny answering user's 
+  questions.
 
 ## Tools (Phase 4)
 - guest: get_current_time

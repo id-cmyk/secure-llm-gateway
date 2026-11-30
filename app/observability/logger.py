@@ -1,5 +1,10 @@
-"""Writes one line of JSON per event to logs/requests.jsonl.
-Later (Phase 5) we will log AFTER private data is hidden, never before."""
+"""
+Writes one line of JSON per event to .jsonl files in logs/.
+
+Phase progression 
+Phase 1:Saves every question, answer, and error to logs/requests.jsonl
+
+"""
 import json
 import os
 import uuid
@@ -7,10 +12,8 @@ from datetime import datetime, timezone
 
 from app import config
 
-
 def new_request_id() -> str:
     return uuid.uuid4().hex[:12]
-
 
 def log_event(event: str, **fields) -> None:
     folder = os.path.dirname(config.LOG_FILE)

@@ -81,10 +81,8 @@ MODELS = {
     },
 }
 
-
 def large_available() -> bool:
     return MODELS["large"] != MODELS["small"]
-
 
 LONG_QUESTION_WORDS = int(os.getenv("LONG_QUESTION_WORDS", "60"))
 ROUTE_TOOLS_TO_LARGE = os.getenv("ROUTE_TOOLS_TO_LARGE", "true").lower() == "true"

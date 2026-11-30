@@ -20,13 +20,11 @@ _REASONING = re.compile(
 )
 _NUMBERED = re.compile(r"(^|\n)\s*\d+[.)]\s")
 
-
 @dataclass
 class Route:
-    tier: str                      # the model that will really be used
+    tier: str                      # the model to use : small or large: 
     wanted: str                    # the model the rules would pick if a large one existed
     reasons: list[str] = field(default_factory=list)
-
 
 def choose_tier(question: str, *, risky: bool = False, tools: bool = False) -> Route:
     reasons: list[str] = []
@@ -42,14 +40,12 @@ def choose_tier(question: str, *, risky: bool = False, tools: bool = False) -> R
         reasons.append("suspicious_input")
     if tools and config.ROUTE_TOOLS_TO_LARGE:
         reasons.append("tool_use")
-
     wanted = "large" if reasons else "small"
     tier = "large" if wanted == "large" and config.large_available() else "small"
     return Route(tier, wanted, reasons)
 
-
 def escalation_reason(answer: str, warnings: list[str], pieces: list[dict] | None) -> str | None:
-    """After the SMALL model answered: is the answer too doubtful to send?"""
+    """Identify situations where the small model's answer is potentially unreliable."""
     if not (answer or "").strip():
         return "empty_answer"
     if "answer_has_numbers_not_in_sources" in warnings:

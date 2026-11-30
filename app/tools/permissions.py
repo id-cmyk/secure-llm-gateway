@@ -2,7 +2,7 @@
 
 Two checks happen BEFORE any tool runs:
   1. Is this tool allowed for this role?   (deny by default)
-  2. Are the arguments exactly what we expect?   (no extra keys, right types, safe values)
+  2. Are the arguments exactly what I expect?   (no extra keys, right types, safe values)
 """
 import re
 
@@ -11,10 +11,11 @@ ROLE_TOOLS = {
     "employee": ["get_current_time", "lookup_team_member"],
     "admin": ["get_current_time", "lookup_team_member", "get_salary_band"],
 }
-
+# get the allowed tools for a given role
 def allowed_tools(role: str) -> list[str]:
     return list(ROLE_TOOLS.get(role, []))
 
+# check the argument validity for each tool 
 def _offset(v):
     if isinstance(v, bool) or not isinstance(v, int) or not -12 <= v <= 14:
         return "utc_offset_hours must be a whole number from -12 to 14"
@@ -26,21 +27,24 @@ def _name(v):
 def _level(v):
     if isinstance(v, bool) or not isinstance(v, int) or not 1 <= v <= 4:
         return "level must be a whole number from 1 to 4"
-
-# For each tool: its arguments, and the checker for each one.
+    
+# associate MCP tools with their arguments and the argument validation function
+# the functions are not immediately executable.
 RULES = {
     "get_current_time": {"utc_offset_hours": _offset},
     "lookup_team_member": {"name": _name},
     "get_salary_band": {"level": _level},
 }
+# define the mandatory arguments for each tool
+# Default offset time is set to 0 in server.py
 REQUIRED = {
-    "get_current_time": [],
+    "get_current_time": [], 
     "lookup_team_member": ["name"],
     "get_salary_band": ["level"],
 }
 
 def validate_args(tool: str, args) -> str | None:
-    """Return None if the arguments are fine, otherwise a short reason."""
+    """Return None if the arguments are valid, otherwise a short reason."""
     if tool not in RULES:
         return "unknown tool"
     if not isinstance(args, dict):

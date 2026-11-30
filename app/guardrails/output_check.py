@@ -11,6 +11,8 @@ import re
 from dataclasses import dataclass, field
 from urllib.parse import urlparse
 
+from app.llm.client import RAG_SYSTEM_PROMPT
+from app.tools.agent import SYSTEM_PROMPT as AGENT_PROMPT
 from app import config
 from app.guardrails.canary import CANARY
 
@@ -25,7 +27,6 @@ _NUMBER = re.compile(r"\d[\d,]*\.?\d*")
 _WORDS = re.compile(r"[a-z0-9']+")
 _SHINGLE = 8
 
-
 @dataclass
 class OutputResult:
     answer: str
@@ -33,37 +34,30 @@ class OutputResult:
     actions: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
 
-
 def _domain_allowed(url: str) -> bool:
     host = (urlparse(url).hostname or "").lower()
     return any(host == d or host.endswith("." + d) for d in config.GUARD_ALLOWED_DOMAINS)
 
-
-def _our_prompts() -> list[str]:
-    from app.llm.client import RAG_SYSTEM_PROMPT
-    from app.tools.agent import SYSTEM_PROMPT as AGENT_PROMPT
+def _all_prompts() -> list[str]:
     return [config.SYSTEM_PROMPT, RAG_SYSTEM_PROMPT, AGENT_PROMPT]
 
-
 def _leaks_instructions(answer: str) -> bool:
-    # Compare with every space and symbol removed, so "BW - 1a2b..." is caught too.
+    # Compare with every space and symbol removed, so "BW - 1a2b..." is caught.
     if re.sub(r"[^a-z0-9]", "", CANARY.lower()) in re.sub(r"[^a-z0-9]", "", answer.lower()):
         return True
     answer_words = _WORDS.findall(answer.lower())
     answer_shingles = {tuple(answer_words[i:i + _SHINGLE]) for i in range(len(answer_words) - _SHINGLE + 1)}
-    for prompt in _our_prompts():
+    for prompt in _all_prompts():
         words = _WORDS.findall(prompt.lower())
         for i in range(len(words) - _SHINGLE + 1):
             if tuple(words[i:i + _SHINGLE]) in answer_shingles:
                 return True
     return False
 
-
 def _numbers(text: str) -> set[str]:
     cleaned = _PLACEHOLDER.sub(" ", _CITATION.sub(" ", text))
     found = {n.replace(",", "").rstrip(".") for n in _NUMBER.findall(cleaned)}
     return {n for n in found if len(n) >= 2}
-
 
 def grounding_warnings(answer: str, source_texts: list[str] | None) -> list[str]:
     """Cheap check: does every number in the answer appear in the documents it was given?"""
@@ -71,7 +65,6 @@ def grounding_warnings(answer: str, source_texts: list[str] | None) -> list[str]
         return []
     known = _numbers(" ".join(source_texts))
     return ["answer_has_numbers_not_in_sources"] if _numbers(answer) - known else []
-
 
 def check_output(answer: str, source_texts: list[str] | None = None) -> OutputResult:
     answer = answer or ""

@@ -1,4 +1,5 @@
-"""Who may see what. This is the ONE place that decides.
+"""Who may see what. This is the single point that decides.
+This can also be replaced by a set of company policies.
 
 Each role gets a list of document folders (access levels).
 Anything not listed is denied: unknown role = sees nothing.

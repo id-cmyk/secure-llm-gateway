@@ -1,4 +1,4 @@
-"""Turns text into numbers so we can search by meaning."""
+"""Turns text into searchable numbers using nomic-embed-text model via Ollama"""
 from openai import OpenAI
 
 from app import config
@@ -16,7 +16,6 @@ def _prefix(kind: str) -> str:
     if "nomic" in config.EMBED_MODEL.lower():
         return "search_document: " if kind == "document" else "search_query: "
     return ""
-
 
 def embed(texts: list[str], kind: str = "document") -> list[list[float]]:
     """kind is 'document' (text to store) or 'query' (the user's question)."""

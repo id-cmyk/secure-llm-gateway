@@ -27,13 +27,11 @@ from app.cache.contrast import questions_conflict
 
 COLLECTION = "semantic_cache"
 
-
 def _collection(client=None):
     client = client or chromadb.PersistentClient(path=config.CHROMA_PATH)
     return client.get_or_create_collection(
         COLLECTION, embedding_function=None, metadata={"hnsw:space": "cosine"}
     )
-
 
 def scope_key(levels: list[str], see_source_pii: bool, route: str = "ask") -> str:
     """Two requests share cached answers only if this value is identical."""
@@ -49,20 +47,17 @@ def scope_key(levels: list[str], see_source_pii: bool, route: str = "ask") -> st
     }
     return hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:32]
 
-
 @dataclass
 class Hit:
     payload: dict
     distance: float
     question: str = ""
 
-
 @dataclass
 class Lookup:
     hit: Hit | None
     nearest: float | None                      # distance to the closest stored question (for tuning)
     rejected: list[str] = field(default_factory=list)   # why close neighbours were refused
-
 
 def lookup(vector: list[float], scope: str, question: str | None = None) -> Lookup:
     """Find a reusable answer. If `question` is given, a close neighbour is refused when the
@@ -91,7 +86,6 @@ def lookup(vector: list[float], scope: str, question: str | None = None) -> Look
         return Lookup(Hit(json.loads(doc), round(dist, 4), stored_question), nearest, rejected)
     return Lookup(None, nearest, rejected)
 
-
 def store(vector: list[float], scope: str, question: str, payload: dict) -> None:
     _collection().add(
         ids=[uuid.uuid4().hex],
@@ -100,7 +94,6 @@ def store(vector: list[float], scope: str, question: str, payload: dict) -> None
         metadatas=[{"scope": scope, "question": question[:1000],
                     "expires_at": time.time() + config.CACHE_TTL_SECONDS}],
     )
-
 
 def clear(client=None) -> None:
     """Forget everything (used after documents change)."""

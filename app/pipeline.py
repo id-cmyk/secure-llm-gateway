@@ -30,13 +30,11 @@ BLOCK_MESSAGE = "Your message was blocked by the security filter. Please rephras
 GUARD_DOWN_MESSAGE = "The security filter is unavailable, so your request was not processed."
 NOT_FOUND = "i couldn't find"
 
-
 class PipelineError(Exception):
     def __init__(self, status: int, message: str):
         super().__init__(message)
         self.status = status
         self.message = message
-
 
 def _log_verdict(request_id: str, stage: str, verdict, **extra) -> None:
     """Record anything the guards noticed, including what the ML detector would have blocked."""
@@ -45,7 +43,6 @@ def _log_verdict(request_id: str, stage: str, verdict, **extra) -> None:
                   score=verdict.score, ml_score=verdict.ml_score,
                   shadow_flagged=verdict.shadow_flagged, ml_error=verdict.ml_error,
                   reasons=verdict.reasons, layer=verdict.layer, **extra)
-
 
 def _guard_user_input(safe_q: str, user: User, request_id: str):
     """Returns the verdict (so callers can treat suspicious-but-allowed input with extra care)."""
@@ -59,18 +56,15 @@ def _guard_user_input(safe_q: str, user: User, request_id: str):
         raise PipelineError(400, BLOCK_MESSAGE)
     return verdict
 
-
 def _is_risky(verdict) -> bool:
     return verdict.score > 0 or verdict.shadow_flagged
-
 
 def _cut(text: str, limit: int) -> str:
     """Shorten text without chopping a placeholder like <EMAIL_1> in half."""
     short = text[:limit]
     if short.rfind("<") > short.rfind(">"):
-        short = short[: short.rfind("<")]
+        short = short[: short.rfind(">")]
     return short
-
 
 def _deliver(request_id: str, result: dict, tm: TokenMap, user: User,
              source_texts: list[str] | None = None, out: OutputResult | None = None):
@@ -85,13 +79,11 @@ def _deliver(request_id: str, result: dict, tm: TokenMap, user: User,
     clean = not (out.blocked or out.actions or out.warnings)
     return final, out.warnings, clean
 
-
 def _add_usage(first: dict, second: dict) -> dict:
     """Combine two model calls so the log shows the true cost of an answer."""
     total = lambda k: (first.get(k) or 0) + (second.get(k) or 0)  # noqa: E731
     return {**second, "prompt_tokens": total("prompt_tokens"),
             "completion_tokens": total("completion_tokens"), "latency_ms": total("latency_ms")}
-
 
 def chat_plain(question: str, user: User, request_id: str) -> dict:
     tm = TokenMap()
@@ -112,11 +104,9 @@ def chat_plain(question: str, user: User, request_id: str) -> dict:
     final, _, _ = _deliver(request_id, result, tm, user)
     return {**result, "answer": final, "tier": route.tier}
 
-
 def _cached_answer_is_safe(payload: dict, levels: list[str]) -> bool:
     """Last lock on the cache: refuse an entry that mentions a folder this person may not see."""
     return all(s.get("access_level") in levels for s in payload.get("sources", []))
-
 
 def ask_documents(question: str, user: User, request_id: str) -> dict:
     started = time.perf_counter()

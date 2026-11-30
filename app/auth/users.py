@@ -1,9 +1,9 @@
 """FAKE users for learning. A real system would use a database or company login (SSO).
 
 Demo logins:
-    gina  / guest-pass      (role: guest)
-    eric  / employee-pass   (role: employee)
-    ada   / admin-pass      (role: admin)
+    gina / guest-pass      (role: guest)
+    eric / employee-pass   (role: employee)
+    ada  / admin-pass      (role: admin)
 """
 from app.auth.passwords import hash_password
 

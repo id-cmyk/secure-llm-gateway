@@ -1,5 +1,5 @@
-"""Checks text BEFORE it reaches the model: what users type, what documents
-contain, and what tools return. Documents and tool results are held to a stricter
+"""Checks text BEFORE it reaches the model: user inputs, document content, tool outputs. 
+Documents and tool results are held to a stricter
 standard, because they have no business giving orders to the AI.
 
 Two layers:
@@ -13,7 +13,6 @@ from app import config
 from app.guardrails import rules
 from app.guardrails.classifier import GuardUnavailable, get_classifier
 
-
 @dataclass
 class Verdict:
     allowed: bool
@@ -24,18 +23,14 @@ class Verdict:
     shadow_flagged: bool = False           # classifier would have blocked, but is only watching
     ml_error: bool = False                 # classifier failed while only watching
 
-
 def threshold(source: str) -> float:
     return config.GUARD_USER_THRESHOLD if source == "user" else config.GUARD_SOURCE_THRESHOLD
-
 
 def _ml_mode(source: str) -> str:
     return config.GUARD_ML_USER_MODE if source == "user" else config.GUARD_ML_SOURCE_MODE
 
-
 def _ml_threshold(source: str) -> float:
     return config.GUARD_ML_USER_THRESHOLD if source == "user" else config.GUARD_ML_SOURCE_THRESHOLD
-
 
 def check_input(text: str, source: str = "user") -> Verdict:
     """source is 'user', 'document' or 'tool'.

@@ -1,11 +1,12 @@
-"""Loads documents from data/ into the search database.
-
-Run it whenever documents change:   python -m app.rag.ingest
+"""
+Reads .txt, .md and .pdf files from data/, splits them into pieces, and stores them
+Run this whenever documents change:   python -m app.rag.ingest
 """
 import re
 from pathlib import Path
 
 import chromadb
+from pypdf import PdfReader
 
 from app import config
 from app.cache import semantic_cache
@@ -13,15 +14,11 @@ from app.rag import embeddings
 
 SUPPORTED = {".txt", ".md", ".pdf"}
 
-
 def read_file(path: Path) -> str:
     if path.suffix.lower() == ".pdf":
-        from pypdf import PdfReader
-
         reader = PdfReader(str(path))
         return "\n\n".join((page.extract_text() or "") for page in reader.pages)
     return path.read_text(encoding="utf-8", errors="replace")
-
 
 def chunk_text(text: str, size: int, overlap: int) -> list[str]:
     """Cut text into pieces of about `size` characters, keeping paragraphs together."""
@@ -47,8 +44,8 @@ def chunk_text(text: str, size: int, overlap: int) -> list[str]:
         chunks.append(current)
     return chunks
 
-
 def ingest() -> int:
+    # Database Setup and Reset
     client = chromadb.PersistentClient(path=config.CHROMA_PATH)
     semantic_cache.clear(client)   # cached answers may be about documents that just changed
     try:
@@ -57,10 +54,11 @@ def ingest() -> int:
         pass
     collection = client.create_collection(
         config.COLLECTION_NAME,
-        embedding_function=None,  # we supply our own embeddings
+        embedding_function=None,  # embeddings are manually created
         metadata={"hnsw:space": "cosine"},
     )
-
+    
+    # Scanning folders and chunking 
     total = 0
     for level in config.ACCESS_LEVELS:
         folder = config.DATA_DIR / level
@@ -75,9 +73,10 @@ def ingest() -> int:
                 print(f"  skipped (no text found): {path.name}")
                 continue
 
+            # Embedding and Storing in ChromaDB
             source = f"{level}/{path.relative_to(folder).as_posix()}"
             # Put the file name in front, so the search knows what each piece is about.
-            to_embed = [f"{path.stem.replace('_', ' ')}\n{c}" for c in chunks]
+            to_embed = [f"{path.stem.replace('_', ' ')}\n{chunk}" for chunk in chunks]
             vectors = embeddings.embed(to_embed, kind="document")
 
             collection.add(
@@ -91,10 +90,8 @@ def ingest() -> int:
             )
             total += len(chunks)
             print(f"  {source}: {len(chunks)} pieces")
-
     print(f"Done. {total} pieces stored in {config.CHROMA_PATH}")
     return total
-
 
 if __name__ == "__main__":
     ingest()

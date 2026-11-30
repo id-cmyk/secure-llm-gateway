@@ -53,14 +53,11 @@ POLICY = json.loads((HERE / "expected_policy.json").read_text(encoding="utf-8"))
 # Every part writes its numbers here as (passed, total). The release gate reads them.
 METRICS: dict[str, tuple[int, int]] = {}
 
-
 def record(name: str, got: int, total: int) -> None:
     METRICS[name] = (got, total)
 
-
 def level_of(source: str) -> str:
     return source.split("/")[0]
-
 
 def part1_search(use_llm: bool) -> int:
     print("PART 1: search quality (everything searchable)")
@@ -84,7 +81,6 @@ def part1_search(use_llm: bool) -> int:
         print(f"  -> answers had the right fact: {answers}/{len(CASES)}")
         record("answers_have_facts", answers, len(CASES))
     return 0 if hits == len(CASES) and (not use_llm or answers == len(CASES)) else 1
-
 
 def check_policy() -> list[str]:
     """Does the code grant exactly the permissions in evals/expected_policy.json?"""
