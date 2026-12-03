@@ -13,7 +13,6 @@ import time
 from app import config
 from app.auth.login import User
 from app.auth.rbac import allowed_levels
-from app.cache import semantic_cache as cache
 from app.dlp.policy import can_see_source_pii, finish
 from app.dlp.token_map import TokenMap
 from app.guardrails.input_check import GuardUnavailable, check_input
@@ -22,7 +21,6 @@ from app.llm.client import ask, ask_with_context, use_tier
 from app.observability.logger import log_event
 from app.rag import embeddings
 from app.rag.retriever import IndexNotReady, retrieve
-from app.router.model_router import choose_tier, escalation_reason
 from app.tools.agent import run_agent
 from app.tools.permissions import allowed_tools
 
@@ -84,7 +82,7 @@ def _add_usage(first: dict, second: dict) -> dict:
     total = lambda k: (first.get(k) or 0) + (second.get(k) or 0)  # noqa: E731
     return {**second, "prompt_tokens": total("prompt_tokens"),
             "completion_tokens": total("completion_tokens"), "latency_ms": total("latency_ms")}
-
+"""
 def chat_plain(question: str, user: User, request_id: str) -> dict:
     tm = TokenMap()
     safe_q = tm.redact(question, origin="user")
@@ -94,7 +92,7 @@ def chat_plain(question: str, user: User, request_id: str) -> dict:
 
     route = choose_tier(safe_q, risky=_is_risky(verdict))
     log_event("route", request_id=request_id, tier=route.tier, wanted=route.wanted,
-              reasons=route.reasons)
+              #reasons=route.reasons)
     try:
         with use_tier(route.tier):
             result = ask(safe_q)
@@ -104,9 +102,11 @@ def chat_plain(question: str, user: User, request_id: str) -> dict:
     final, _, _ = _deliver(request_id, result, tm, user)
     return {**result, "answer": final, "tier": route.tier}
 
-def _cached_answer_is_safe(payload: dict, levels: list[str]) -> bool:
-    """Last lock on the cache: refuse an entry that mentions a folder this person may not see."""
-    return all(s.get("access_level") in levels for s in payload.get("sources", []))
+    def _cached_answer_is_safe(payload: dict, levels: list[str]) -> bool:
+        """"""Last lock on the cache: refuse an entry that mentions a folder this person may not see.""""""
+        return all(s.get("access_level") in levels for s in payload.get("sources", []))
+
+"""
 
 def ask_documents(question: str, user: User, request_id: str) -> dict:
     started = time.perf_counter()

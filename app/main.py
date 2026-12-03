@@ -27,7 +27,6 @@ class ChatResponse(BaseModel):
     answer: str
     model: str
     latency_ms: int
-    tier: str | None = None        # small, large, or cache
 
 class Source(BaseModel):
     number: int
@@ -39,7 +38,6 @@ class Source(BaseModel):
 class AskResponse(ChatResponse):
     sources: list[Source]
     warnings: list[str] = []
-    cached: bool = False
 
 class ToolUse(BaseModel):
     tool: str
@@ -82,7 +80,7 @@ def chat(req: ChatRequest, user: User = Depends(get_current_user)):
     """Plain chat with the model. No documents."""
     rid, r = _call(pipeline.chat_plain, req.question, user)
     return ChatResponse(request_id=rid, answer=r["answer"], model=r["model"],
-                        latency_ms=r["latency_ms"], tier=r.get("tier"))
+                        latency_ms=r["latency_ms"])
 
 @app.post("/ask", response_model=AskResponse)
 def ask_documents(req: ChatRequest, user: User = Depends(get_current_user)):
@@ -91,12 +89,12 @@ def ask_documents(req: ChatRequest, user: User = Depends(get_current_user)):
     return AskResponse(request_id=rid, answer=r["answer"], model=r["model"],
                        latency_ms=r["latency_ms"], tier=r.get("tier"),
                        sources=[Source(**s) for s in r["sources"]],
-                       warnings=r["warnings"], cached=r.get("cached", False))
+                       warnings=r["warnings"])
 
 @app.post("/agent", response_model=AgentResponse)
 def agent(req: ChatRequest, user: User = Depends(get_current_user)):
     """Chat where the AI may use the tools your role allows."""
     rid, r = _call(pipeline.ask_agent, req.question, user)
     return AgentResponse(request_id=rid, answer=r["answer"], model=r["model"],
-                         latency_ms=r["latency_ms"], tier=r.get("tier"),
+                         latency_ms=r["latency_ms"],
                          tool_calls=[ToolUse(**c) for c in r["tool_calls"]])

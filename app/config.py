@@ -69,28 +69,3 @@ GUARD_ML_SOURCE_MODE = os.getenv("GUARD_ML_SOURCE_MODE", GUARD_ML_MODE).strip().
 GUARD_ML_USER_THRESHOLD = float(os.getenv("GUARD_ML_USER_THRESHOLD", "0.97"))
 GUARD_ML_SOURCE_THRESHOLD = float(os.getenv("GUARD_ML_SOURCE_THRESHOLD", "0.97"))
 
-# --- Model routing (Phase 7) ---
-# "small" is your normal model. "large" is an optional stronger one for hard or risky questions.
-# If the LLM_LARGE_* settings are empty, "large" is the same as "small" and nothing is rerouted.
-MODELS = {
-    "small": {"base_url": LLM_BASE_URL, "api_key": LLM_API_KEY, "model": LLM_MODEL},
-    "large": {
-        "base_url": os.getenv("LLM_LARGE_BASE_URL") or LLM_BASE_URL,
-        "api_key": os.getenv("LLM_LARGE_API_KEY") or LLM_API_KEY,
-        "model": os.getenv("LLM_LARGE_MODEL") or LLM_MODEL,
-    },
-}
-
-def large_available() -> bool:
-    return MODELS["large"] != MODELS["small"]
-
-LONG_QUESTION_WORDS = int(os.getenv("LONG_QUESTION_WORDS", "60"))
-ROUTE_TOOLS_TO_LARGE = os.getenv("ROUTE_TOOLS_TO_LARGE", "true").lower() == "true"
-# If the small model says "not found" but a document is at least this close, try the large model.
-ESCALATE_NOT_FOUND_DISTANCE = float(os.getenv("ESCALATE_NOT_FOUND_DISTANCE", "0.5"))
-
-# --- Semantic cache (Phase 7) ---
-CACHE_ENABLED = os.getenv("CACHE_ENABLED", "true").lower() == "true"
-# Questions closer than this (cosine distance) count as "the same question". Smaller = stricter.
-CACHE_MAX_DISTANCE = float(os.getenv("CACHE_MAX_DISTANCE", "0.03"))
-CACHE_TTL_SECONDS = int(os.getenv("CACHE_TTL_SECONDS", "3600"))

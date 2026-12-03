@@ -9,7 +9,6 @@ import chromadb
 from pypdf import PdfReader
 
 from app import config
-from app.cache import semantic_cache
 from app.rag import embeddings
 
 SUPPORTED = {".txt", ".md", ".pdf"}
@@ -45,9 +44,8 @@ def chunk_text(text: str, size: int, overlap: int) -> list[str]:
     return chunks
 
 def ingest() -> int:
-    # Database Setup and Reset
+    # Database Setup
     client = chromadb.PersistentClient(path=config.CHROMA_PATH)
-    semantic_cache.clear(client)   # cached answers may be about documents that just changed
     try:
         client.delete_collection(config.COLLECTION_NAME)  # start fresh each time
     except Exception:

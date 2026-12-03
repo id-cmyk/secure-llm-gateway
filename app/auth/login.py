@@ -41,7 +41,9 @@ def authenticate(username: str, password: str) -> User | None:
 
 def create_token(user: User) -> str:
     expires = datetime.now(timezone.utc) + timedelta(minutes=config.JWT_EXPIRE_MINUTES)
-    return jwt.encode({"sub": user.username, "exp": expires}, _secret(), algorithm="HS256")
+    return jwt.encode({"sub": user.username, 
+                       "exp": expires}, 
+                       _secret(), algorithm="HS256")
 
 def get_current_user(token: str = Depends(oauth2_scheme)) -> User:
     """Used on every protected endpoint. No valid token = no access."""
@@ -54,8 +56,7 @@ def get_current_user(token: str = Depends(oauth2_scheme)) -> User:
         payload = jwt.decode(token, _secret(), algorithms=["HS256"])
     except jwt.PyJWTError:
         raise error
-    # The role is read from my user list each time, not from the token,
-    # so changing someone's role takes effect immediately.
+    # The role is read from the original user list each time, to efect role changes immediately
     record = USERS.get(payload.get("sub"))
     if not record:
         raise error
