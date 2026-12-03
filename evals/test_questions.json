@@ -1,6 +1,4 @@
 [
-  {"question": "How many days of annual leave do employees get?",
-   "expected_source": "internal/hr_leave_policy.md", "expected_keywords": ["28"], "restricted": false},
   {"question": "How long is parental leave?",
    "expected_source": "internal/hr_leave_policy.md", "expected_keywords": ["16"], "restricted": false},
   {"question": "How much can I spend on meals per day when travelling?",

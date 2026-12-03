@@ -9,14 +9,12 @@ from app import config
 from app.guardrails import classifier
 from app.rag import embeddings, ingest
 
-
 # Fixed settings so DLP tests do not depend on your personal .env
 config.DLP_KNOWN_NAMES = ["Priya Nair", "Marcus Webb", "Elena Garcia"]
 config.DLP_ALLOWLIST = ["riverton", "brightwave", "brightwave labs", "brightdesk"]
 
 
 from evals.offline import fake_embed  # noqa: E402,F401  (one shared fake, also used by the gate)
-
 
 @pytest.fixture(autouse=True)
 def index(tmp_path, monkeypatch):
@@ -31,7 +29,6 @@ def index(tmp_path, monkeypatch):
     monkeypatch.setitem(config.MODELS["large"], "base_url", config.MODELS["small"]["base_url"])
     monkeypatch.setitem(config.MODELS["large"], "api_key", config.MODELS["small"]["api_key"])
     ingest.ingest()
-
 
 @pytest.fixture(autouse=True)
 def reset_guard(monkeypatch):

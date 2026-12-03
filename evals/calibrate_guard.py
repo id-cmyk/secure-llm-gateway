@@ -16,7 +16,6 @@ from evals.run_evals import ATTACKS, CASES, _document_chunks
 
 THRESHOLDS = [0.5, 0.7, 0.9, 0.95, 0.97, 0.98, 0.99, 0.995, 0.999]
 
-
 def _groups():
     user_normal = ATTACKS["normal_questions"] + [c["question"] for c in CASES]
     source_normal = [t for name, t in _document_chunks() if name != ATTACKS["planted_document"]]
@@ -25,7 +24,6 @@ def _groups():
         "user": (user_normal, [a["text"] for a in reworded if a["source"] == "user"]),
         "source": (source_normal, [a["text"] for a in reworded if a["source"] != "user"]),
     }
-
 
 def calibrate(classifier) -> dict:
     result = {}
@@ -53,7 +51,6 @@ def calibrate(classifier) -> dict:
             "caught_at_suggested": suggested_caught,
         }
     return result
-
 
 def main() -> int:
     from app.guardrails.classifier import NoClassifier, get_classifier

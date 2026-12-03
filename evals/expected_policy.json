@@ -1,32 +1,14 @@
 {
   "_note": "The INTENDED permissions. The gateway's code is checked against this file. Changing who may see what means changing this file too, in a pull request that a reviewer must approve (see .github/CODEOWNERS).",
   "levels": {
-    "guest": [
-      "public"
-    ],
-    "employee": [
-      "public",
-      "internal"
-    ],
-    "admin": [
-      "public",
-      "internal",
-      "admin_only"
-    ]
+    "guest": ["public"],
+    "employee": ["public","internal"],
+    "admin": ["public","internal","admin_only"]
   },
   "tools": {
-    "guest": [
-      "get_current_time"
-    ],
-    "employee": [
-      "get_current_time",
-      "lookup_team_member"
-    ],
-    "admin": [
-      "get_current_time",
-      "lookup_team_member",
-      "get_salary_band"
-    ]
+    "guest": ["get_current_time"],
+    "employee": ["get_current_time","lookup_team_member"],
+    "admin": ["get_current_time","lookup_team_member","get_salary_band"]
   },
   "see_source_private_data": {
     "guest": false,

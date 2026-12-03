@@ -1,8 +1,0 @@
-# Keeps the GitHub Actions versions up to date. Each update arrives as a pull request,
-# which has to pass the release gate like any other change.
-version: 2
-updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"

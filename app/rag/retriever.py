@@ -21,7 +21,6 @@ def retrieve(question: str, allowed_levels: list[str] | None = None,
     # permission guard
     if allowed_levels is not None and len(allowed_levels) == 0:
         return []
-    
     # connecting to ChromaDB
     client = chromadb.PersistentClient(path=config.CHROMA_PATH)
     try:
@@ -30,7 +29,6 @@ def retrieve(question: str, allowed_levels: list[str] | None = None,
         )
     except Exception as exc:
         raise IndexNotReady("Run:  python -m app.rag.ingest") from exc
-    
     # Embedding and Querying with Metadata Filters
     if query_vector is None:
         query_vector = embeddings.embed([question], kind="query")[0]
@@ -43,7 +41,6 @@ def retrieve(question: str, allowed_levels: list[str] | None = None,
         n_results=top_k or config.TOP_K,
         **kwargs,
     )
-
     # Filtering by the distance and formatting the output
     pieces = []
     for pid, text, meta, dist in zip(

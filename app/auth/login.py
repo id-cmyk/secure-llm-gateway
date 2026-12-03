@@ -14,8 +14,7 @@ from app.auth.users import USERS
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/login")
 _DUMMY_HASH = hash_password("not-a-real-password")
 # Used when the username does not exist, so a wrong username and a wrong password
-# take the same time preventing user enumeration attacks. Otherwise attackers could 
-# discover which usernames are real.
+# take the same time preventing user enumeration attacks. 
 
 @dataclass
 class User:
@@ -55,7 +54,6 @@ def get_current_user(token: str = Depends(oauth2_scheme)) -> User:
         payload = jwt.decode(token, _secret(), algorithms=["HS256"])
     except jwt.PyJWTError:
         raise error
-
     # The role is read from my user list each time, not from the token,
     # so changing someone's role takes effect immediately.
     record = USERS.get(payload.get("sub"))
