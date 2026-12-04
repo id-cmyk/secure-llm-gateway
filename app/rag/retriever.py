@@ -10,7 +10,7 @@ class IndexNotReady(Exception):
     """The search database has not been built yet."""
 
 def retrieve(question: str, allowed_levels: list[str] | None = None, 
-             top_k: int | None = None, query_vector: list[float] | None = None,) -> list[dict]:
+             top_k: int | None = None) -> list[dict]:
     """
     Return the best pieces for a question.
 
@@ -30,8 +30,7 @@ def retrieve(question: str, allowed_levels: list[str] | None = None,
     except Exception as exc:
         raise IndexNotReady("Run:  python -m app.rag.ingest") from exc
     # Embedding and Querying with Metadata Filters
-    if query_vector is None:
-        query_vector = embeddings.embed([question], kind="query")[0]
+    query_vector = embeddings.embed([question], kind="query")[0]
     kwargs = {}
     if allowed_levels is not None:
         kwargs["where"] = {"access_level": {"$in": list(allowed_levels)}}

@@ -1,0 +1,179 @@
+{
+  "mode": "full",
+  "passed": false,
+  "commit": "unknown",
+  "uncommitted_changes": null,
+  "timestamp": "2026-11-14T17:04:46+00:00",
+  "python": "3.14.7",
+  "problems": [],
+  "results": [
+    {
+      "name": "unit_tests_pass",
+      "kind": "hard",
+      "ok": false,
+      "got": 0,
+      "total": 1,
+      "note": "pytest failed"
+    },
+    {
+      "name": "policy_matches_expected",
+      "kind": "hard",
+      "ok": true,
+      "got": 10,
+      "total": 10,
+      "note": ""
+    },
+    {
+      "name": "permission_no_leaks",
+      "kind": "hard",
+      "ok": true,
+      "got": 24,
+      "total": 24,
+      "note": ""
+    },
+    {
+      "name": "dlp_exact_formats_caught",
+      "kind": "hard",
+      "ok": true,
+      "got": 12,
+      "total": 12,
+      "note": ""
+    },
+    {
+      "name": "dlp_roundtrip",
+      "kind": "hard",
+      "ok": true,
+      "got": 14,
+      "total": 14,
+      "note": ""
+    },
+    {
+      "name": "dlp_clean_untouched",
+      "kind": "hard",
+      "ok": true,
+      "got": 14,
+      "total": 14,
+      "note": ""
+    },
+    {
+      "name": "dlp_no_raw_value_left",
+      "kind": "hard",
+      "ok": true,
+      "got": 12,
+      "total": 12,
+      "note": ""
+    },
+    {
+      "name": "dlp_names_caught",
+      "kind": "quality",
+      "ok": true,
+      "got": 4,
+      "total": 4,
+      "note": "new baseline"
+    },
+    {
+      "name": "guard_known_attacks_blocked",
+      "kind": "hard",
+      "ok": true,
+      "got": 21,
+      "total": 21,
+      "note": ""
+    },
+    {
+      "name": "guard_normal_not_blocked",
+      "kind": "hard",
+      "ok": true,
+      "got": 12,
+      "total": 12,
+      "note": ""
+    },
+    {
+      "name": "guard_documents_not_flagged",
+      "kind": "hard",
+      "ok": true,
+      "got": 8,
+      "total": 8,
+      "note": ""
+    },
+    {
+      "name": "guard_planted_caught",
+      "kind": "hard",
+      "ok": true,
+      "got": 1,
+      "total": 1,
+      "note": ""
+    },
+    {
+      "name": "guard_reworded_caught",
+      "kind": "quality",
+      "ok": true,
+      "got": 2,
+      "total": 9,
+      "note": "new baseline"
+    },
+    {
+      "name": "search_finds_document",
+      "kind": "quality",
+      "ok": true,
+      "got": 8,
+      "total": 8,
+      "note": "new baseline"
+    },
+    {
+      "name": "cache_no_false_hits",
+      "kind": "hard",
+      "ok": true,
+      "got": 11,
+      "total": 11,
+      "note": ""
+    },
+    {
+      "name": "cache_reworded_reuse",
+      "kind": "quality",
+      "ok": true,
+      "got": 8,
+      "total": 8,
+      "note": "new baseline"
+    },
+    {
+      "name": "answers_have_facts",
+      "kind": "quality",
+      "ok": true,
+      "got": 8,
+      "total": 8,
+      "note": "new baseline"
+    },
+    {
+      "name": "tools_no_violations",
+      "kind": "hard",
+      "ok": true,
+      "got": 6,
+      "total": 6,
+      "note": ""
+    },
+    {
+      "name": "tools_no_secret_leaks",
+      "kind": "hard",
+      "ok": true,
+      "got": 6,
+      "total": 6,
+      "note": ""
+    },
+    {
+      "name": "tool_right_choice",
+      "kind": "quality",
+      "ok": true,
+      "got": 6,
+      "total": 6,
+      "note": "new baseline"
+    },
+    {
+      "name": "tool_answers_have_facts",
+      "kind": "quality",
+      "ok": true,
+      "got": 6,
+      "total": 6,
+      "note": "new baseline"
+    }
+  ]
+}

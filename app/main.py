@@ -84,7 +84,7 @@ def chat(req: ChatRequest, user: User = Depends(get_current_user)):
 
 @app.post("/ask", response_model=AskResponse)
 def ask_documents(req: ChatRequest, user: User = Depends(get_current_user)):
-    """Answer from the documents THIS user may see, and show the sources used."""
+    """Answer from the documents this user may see, and show the sources used."""
     rid, r = _call(pipeline.ask_documents, req.question, user)
     return AskResponse(request_id=rid, answer=r["answer"], model=r["model"],
                        latency_ms=r["latency_ms"], tier=r.get("tier"),

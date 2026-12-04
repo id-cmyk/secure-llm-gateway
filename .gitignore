@@ -3,8 +3,4 @@
 .venv/
 __pycache__/
 chroma_db/
-gate-report*.json
 logs/
-sees
-public
-everything

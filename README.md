@@ -74,19 +74,3 @@ download the models through Ollama
   Run python -m evals.calibrate_guard to pick thresholds, then set GUARD_ML_MODE=enforce.
   In enforce mode, if it cannot load, requests are refused (HTTP 503), never let through.
 - data/internal/vendor_notes.md and the "Tim Vendor" tool entry are planted attacks used by the tests.
-
-## Model routing and cache (Phase 7)
-- Easy questions go to the small model. Long, multi-part, reasoning-heavy, suspicious or
-  tool-using requests want the large model. Set LLM_LARGE_* in .env to enable one; without it,
-  everything stays small and the logs record what WOULD have gone large.
-- If the small model's answer looks doubtful (numbers not in the documents, "not found" although a
-  document is close), the question is retried once with the large model.
-- The cache only serves an answer to someone with EXACTLY the same permissions (including whether they
-  may see private values from documents). It never caches questions the user typed private data into,
-  private data the model invented, suspicious input, warnings or "not found",
-  expires entries (CACHE_TTL_SECONDS) and is wiped by python -m app.rag.ingest.
-- Distance alone is not trusted: a "contrast guard" (app/cache/contrast.py) also refuses to reuse an answer
-  when the two questions differ in numbers, negation ("not"), opposite words (open/close) or audience.
-  Add word groups there when Part 6 of the evals shows a miss.
-- python -m app.observability.report [log]   shows why the cache was not used, plus questions, models used, cache hits and tokens saved.
-- python -m evals.run_evals            Part 6 prints cache distances so you can tune CACHE_MAX_DISTANCE.

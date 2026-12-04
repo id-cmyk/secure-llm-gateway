@@ -10,11 +10,11 @@
 
 ## Purpose
 
-This section supports authentication and autherization for every request: **who is this?** (authentication) and **what may they see?** (autherization with role-based access control, RBAC).
+This section answers two questions for every request: **who is this?** (authentication) and **what may they see?** (role-based access control, RBAC).
 
-The document search, the tool list and the private-data rules all start from the role it returns, so the language model never receives a document the person is not entitled to. If this section were wrong, every later protection would be working from the wrong role.
+Everything after it trusts its answer. The document search, the tool list and the private-data rules all start from the role it returns, so the language model never receives a document the person is not entitled to. If this section were wrong, every later protection would be working from the wrong role.
 
-The rule is enforced in **code**, not in the prompt. Here the forbidden documents are not fetched at all.
+The rule is enforced in **code**, never in the prompt. Telling the model "don't answer HR questions" is not access control: a clever question can talk a model out of it. Here the forbidden documents are never fetched at all.
 
 ## Where it sits
 
@@ -29,7 +29,7 @@ flowchart LR
     G --> U
     G -->|"User with role"| PL["pipeline.py"]
     PL --> R["allowed_levels<br/>rbac.py"]
-    R -->|"list of folders"| D["search filter, cache key,<br/>tools, private-data rules"]
+    R -->|"list of folders"| D["search filter,<br/>tools, private-data rules"]
 ```
 
 ### Connections
@@ -83,7 +83,7 @@ sequenceDiagram
 2. **Get a token** (`login.py` · `create_token()`): on success the server signs a short-lived token (default 60 minutes) that says "this is `eric`" and when it expires. The client keeps it.
 3. **Send the token** (every other endpoint → `login.py` · `get_current_user()`): the client sends the token instead of the password. The server checks the signature and the expiry, then looks the user up **again** to read the current role.
 4. **Turn the role into folders** (`pipeline.py` → `rbac.py` · `allowed_levels()`): the role becomes a list of document folders.
-5. **Use the list everywhere it matters**: the document search filter, the cache key, the log line, and (by role name) the tool list and the private-data rules. See [what the role decides](#what-the-role-decides).
+5. **Use the list everywhere it matters**: the document search filter, the log line, and (by role name) the tool list and the private-data rules. See [what the role decides](#what-the-role-decides).
 
 ### What the role decides
 
@@ -106,7 +106,7 @@ Files are listed in the order a login and a request meet them.
 |---|---|---|---|---|
 | `authenticate(username, password)` | Decide whether a login is genuine | `username: str`, `password: str` | `User(username, role)` or `None` | never raises for a bad login; returns `None` |
 | `create_token(user)` | Give the client a signed ticket so it does not resend the password | `User` | JWT string with `sub` (username) and `exp` (expiry), signed HS256 | `RuntimeError` if the secret is weak |
-| `get_current_user(token)` | The gate used by every protected endpoint | `Authorization: Bearer <jwt>` (read by FastAPI) | `User(username, role)` | `401 Please log in again.` for a bad, expired or unknown token |
+| `get_current_user(token)` | The single check used by every protected endpoint | `Authorization: Bearer <jwt>` (read by FastAPI) | `User(username, role)` | `401 Please log in again.` for a bad, expired or unknown token |
 | `_secret()` | Refuse to run with a missing or weak signing key | none (reads `config.JWT_SECRET`) | the secret string | `RuntimeError` if shorter than 32 characters or still starting with `CHANGE_ME` |
 
 Supporting pieces: `User` (a small record: `username`, `role`), `oauth2_scheme` (tells FastAPI and the `/docs` page where to log in and how to read the token), and `_DUMMY_HASH` (explained under [design decisions](#design-decisions)).
@@ -169,9 +169,9 @@ How the scrambling works: a random 16-byte **salt** is added so two people with 
 |---|---|
 | No token, or a garbage token, gets `401` | `tests/test_auth.py` |
 | A wrong password and an unknown user get the same `401` | `tests/test_auth.py` |
-| A person never gets sources outside their role's folders | `tests/test_auth.py`, release gate Part 2 |
+| A person never gets sources outside their role's folders | `tests/test_auth.py`, `python -m evals.run_evals` (Part 2) |
 | An unknown role sees nothing | `tests/test_auth.py`, `tests/test_policy.py` |
-| The code grants exactly the permissions in `evals/expected_policy.json` | `tests/test_policy.py`, release gate (`policy_matches_expected`) |
+| The code grants exactly the permissions in `evals/expected_policy.json` | `tests/test_policy.py`, `python -m evals.run_evals` (Part 2 policy check) |
 | A weak or placeholder `JWT_SECRET` is refused | `tests/test_auth.py`, `tests/test_policy.py` (the `.env.example` must hold a placeholder) |
 
 ## Settings
@@ -199,7 +199,7 @@ How the scrambling works: a random 16-byte **salt** is added so two people with 
 3. `app/dlp/policy.py` (private values)
 4. `evals/expected_policy.json` (the reviewed copy)
 
-Then add a user in `users.py`, run `pytest -q` and `python -m evals.release_gate --offline`. The gate fails if the code and `expected_policy.json` disagree, which is the point: permission changes are always reviewed.
+Then add a user in `users.py`, run `pytest -q` and `python -m evals.run_evals`. Both fail if the code and `expected_policy.json` disagree, which is the point: permission changes are always deliberate and visible.
 
 **Replace the demo users.** Keep the signature `authenticate(username, password) -> User | None` and replace the `USERS` lookups. Nothing else needs to change.
 
@@ -226,4 +226,4 @@ Or open `http://127.0.0.1:8000/docs`, click **Authorize**, and log in as `gina`,
 ## Related sections
 
 - Next: [02 · Private data](02-private-data.md): the question is scrubbed right after the role is known.
-- The role also feeds: [04 · Semantic cache](04-cache.md) (the cache key), [05 · Document search](05-search.md) (the folder filter) and [06 · Tools](06-tools.md) (the tool list).
+- The role also feeds: [04 · Document search](04-search.md) (the folder filter) and [05 · Tools](05-tools.md) (the tool list).

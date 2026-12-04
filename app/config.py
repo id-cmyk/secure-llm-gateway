@@ -1,4 +1,4 @@
-"""Reads settings from the .env file. Change models here, never in the code."""
+"""Reads settings from the .env file."""
 import os
 from pathlib import Path
 
@@ -32,7 +32,7 @@ DATA_DIR = Path(os.getenv("DATA_DIR", BASE_DIR / "data"))
 CHROMA_PATH = os.getenv("CHROMA_PATH", str(BASE_DIR / "chroma_db"))
 COLLECTION_NAME = "documents"
 
-# Each folder inside data/ is an access level. Phase 3 will decide who may see which.
+# Each folder inside data/ is an access level.
 ACCESS_LEVELS = ["public", "internal", "admin_only"]
 
 CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "800"))        # characters per piece
@@ -40,7 +40,7 @@ CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))  # used only for very lon
 TOP_K = int(os.getenv("TOP_K", "3"))
 MAX_DISTANCE = float(os.getenv("MAX_DISTANCE", "0.8"))
 
-# --- Login (Phase 3) ---
+# --- Authentication (Phase 3) ---
 JWT_SECRET = os.getenv("JWT_SECRET", "")
 JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "60"))
 

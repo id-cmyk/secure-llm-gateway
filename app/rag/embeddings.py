@@ -8,7 +8,6 @@ _client = OpenAI(
     api_key=config.EMBED_API_KEY,
     timeout=config.LLM_TIMEOUT,
 )
-
 BATCH_SIZE = 16
 
 def _prefix(kind: str) -> str:

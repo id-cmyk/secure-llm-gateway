@@ -92,12 +92,14 @@ def _build():
             Pattern("intl", r"(?<![\w+])\+\d[\d\s().\-]{6,16}\d", 0.85),
             # German domestic format, e.g. 0151 12345678 or 030 12345678
             Pattern("german", r"(?<!\d)0\d{2,5}[\s./-]?\d[\d\s./-]{4,11}\d(?!\d)", 0.85),
+            # US domestic format, e.g. (415) 555-2671 or 415-555-2671
+            Pattern("us", r"(?<!\d)(?:\(\d{3}\)\s?|\d{3}[\s.-])\d{3}[\s.-]\d{4}(?!\d)", 0.85),
         ]))
 
     # Detect German social security numbers (Sozialversicherungsnummer).
-    registry.add_recognizer(rx("DE_SOCIAL_SECURITY", "ssn",
-        r"\b\d{2}\s?\d{6}\s?[A-Z]\s?\d{4}\b", 0.85))
-
+    registry.add_recognizer(
+    rx("DE_SOCIAL_SECURITY", "ssn", r"\b\d{2}\s?\d{6}\s?[A-Z]\s?\d{3}\b", 0.85)
+    )
     # Register secret-detection patterns for common API key formats
     # and generic credential assignments.
     registry.add_recognizer(PatternRecognizer(

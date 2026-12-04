@@ -20,7 +20,7 @@ def read_file(path: Path) -> str:
     return path.read_text(encoding="utf-8", errors="replace")
 
 def chunk_text(text: str, size: int, overlap: int) -> list[str]:
-    """Cut text into pieces of about `size` characters, keeping paragraphs together."""
+    """Cut text into pieces of about 'size' characters, keeping paragraphs together."""
     paragraphs = [p.strip() for p in re.split(r"\n\s*\n", text) if p.strip()]
     chunks: list[str] = []
     current = ""

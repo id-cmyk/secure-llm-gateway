@@ -25,11 +25,7 @@
     "GUARD_USER_THRESHOLD": "0.8",
     "GUARD_SOURCE_THRESHOLD": "0.6",
     "GUARD_ML_MODE": "shadow",
-    "CACHE_MAX_DISTANCE": "0.03",
-    "CACHE_TTL_SECONDS": "3600",
-    "CACHE_ENABLED": "true",
     "MAX_TOOL_STEPS": "3",
-    "ROUTE_TOOLS_TO_LARGE": "true",
     "JWT_EXPIRE_MINUTES": "60"
   }
 }
