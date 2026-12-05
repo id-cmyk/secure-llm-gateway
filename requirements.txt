@@ -10,4 +10,4 @@ pytest
 mcp<2
 presidio-analyzer
 spacy
-transformers
+

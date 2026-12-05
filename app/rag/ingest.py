@@ -55,7 +55,6 @@ def ingest() -> int:
         embedding_function=None,  # embeddings are manually created
         metadata={"hnsw:space": "cosine"},
     )
-    
     # Scanning folders and chunking 
     total = 0
     for level in config.ACCESS_LEVELS:

@@ -20,7 +20,7 @@ from dataclasses import dataclass
 from app.dlp.detector import LABELS, detect
 
 _LABEL_NAMES = sorted(set(LABELS.values())) # categories ex: ["EMAIL", "PERSON", "PHONE"]
-_TOKEN_RE = re.compile(r"<\s*(" + "|".join(_LABEL_NAMES) + r")_(\d+)\s*>", re.IGNORECASE)  # plceholders ex: <EMAIL_1>
+_TOKEN_RE = re.compile(r"<\s*(" + "|".join(_LABEL_NAMES) + r")_(\d+)\s*>", re.IGNORECASE)  # plceholders ex: <EMAIL_1> 
 
 @dataclass
 class Entry:

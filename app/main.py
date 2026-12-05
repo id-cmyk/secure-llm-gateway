@@ -20,7 +20,7 @@ from app.tools.permissions import allowed_tools
 app = FastAPI(title="Secure AI Gateway")
 
 class ChatRequest(BaseModel):
-    question: str = Field(min_length=1, max_length=4000)
+    question: str = Field(min_length=1, max_length=4000) # default question length is set by Field function
 
 class ChatResponse(BaseModel):
     request_id: str
