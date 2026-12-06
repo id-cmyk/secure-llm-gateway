@@ -30,8 +30,8 @@ SYSTEM_PROMPT = (
     "If no available tool can help, say so briefly. Keep answers short."
 )
 
-MAX_CALLS_PER_STEP = 3  # no. of max. tool calls per a LLM response
-MAX_RESULT_CHARS = 2000 # max. no. of characters from a tool result before sending to the LLM
+MAX_CALLS_PER_STEP = config.MAX_CALLS_PER_STEP  # no. of max. tool calls per a LLM response
+MAX_RESULT_CHARS = config.MAX_RESULT_CHARS # max. no. of characters from a tool result before sending to the LLM
 
 def wrap_result(tool: str, text: str) -> str:
     """wraping tool output inside special tags. This mark tool output as untrusted data"""

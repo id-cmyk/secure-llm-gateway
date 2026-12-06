@@ -1,14 +1,12 @@
 """Reads settings from the .env file."""
 import os
 from pathlib import Path
-
 from dotenv import load_dotenv
 
 load_dotenv()
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# --- Chat model ---
+# Phase 1: Chat model 
 LLM_BASE_URL = os.getenv("LLM_BASE_URL", "http://localhost:11434/v1")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "ollama")
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen3:1.7b")
@@ -23,7 +21,7 @@ SYSTEM_PROMPT = os.getenv(
     "copy them exactly as written and never guess the real value.",
 )
 
-# --- RAG ---
+# Phase 2: RAG 
 EMBED_BASE_URL = os.getenv("EMBED_BASE_URL", "http://localhost:11434/v1")
 EMBED_API_KEY = os.getenv("EMBED_API_KEY", "ollama")
 EMBED_MODEL = os.getenv("EMBED_MODEL", "nomic-embed-text")
@@ -40,22 +38,24 @@ CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))  # used only for very lon
 TOP_K = int(os.getenv("TOP_K", "3"))
 MAX_DISTANCE = float(os.getenv("MAX_DISTANCE", "0.8"))
 
-# --- Authentication (Phase 3) ---
+# Phase 3: Authentication 
 JWT_SECRET = os.getenv("JWT_SECRET", "")
 JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "60"))
 
-# --- Tools (Phase 4) ---
-MAX_TOOL_STEPS = int(os.getenv("MAX_TOOL_STEPS", "3"))   # how many tool rounds the AI may take
-TOOL_TIMEOUT = float(os.getenv("TOOL_TIMEOUT", "15"))    # seconds a single tool may run
+# Phase 4: Tools
+MAX_TOOL_STEPS = int(os.getenv("MAX_TOOL_STEPS", "3"))   
+TOOL_TIMEOUT = float(os.getenv("TOOL_TIMEOUT", "15"))   
+MAX_CALLS_PER_STEP = int(os.getenv("MAX_CALLS_PER_STEP", "3")) 
+MAX_RESULT_CHARS = int(os.getenv("MAX_RESULT_CHARS", "2000"))
 
-# --- Private data protection (Phase 5) ---
+# Phase 5: Private data protection 
 DLP_NER_MODEL = os.getenv("DLP_NER_MODEL", "en_core_web_sm")
 DLP_KNOWN_NAMES = [n.strip() for n in os.getenv("DLP_KNOWN_NAMES", "").split(",") if n.strip()]
 DLP_MIN_SCORE = float(os.getenv("DLP_MIN_SCORE", "0.5"))
 EMBED_RAW_QUERY = os.getenv("EMBED_RAW_QUERY", "true").lower() == "true"
 DLP_ALLOWLIST = [w.strip().lower() for w in os.getenv("DLP_ALLOWLIST", "").split(",") if w.strip()]
 
-# --- Security guards (Phase 6) ---
+# Phase 6 : Security guards 
 GUARD_MODEL = os.getenv("GUARD_MODEL", "").strip()
 GUARD_USER_THRESHOLD = float(os.getenv("GUARD_USER_THRESHOLD", "0.8"))
 GUARD_SOURCE_THRESHOLD = float(os.getenv("GUARD_SOURCE_THRESHOLD", "0.6"))
