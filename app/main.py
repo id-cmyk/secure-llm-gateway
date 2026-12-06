@@ -72,7 +72,7 @@ def me(user: User = Depends(get_current_user)):
 
 @app.get("/tools")
 def my_tools(user: User = Depends(get_current_user)):
-    """Which tools may I use?"""
+    """Which tools I am allowed to use?"""
     return {"role": user.role, "tools": allowed_tools(user.role)}
 
 @app.post("/chat", response_model=ChatResponse)

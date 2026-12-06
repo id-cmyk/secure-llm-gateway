@@ -16,7 +16,7 @@ def retrieve(question: str, allowed_levels: list[str] | None = None,
 
     converts a user's question into a vector, searches ChromaDB while strictly enforcing 
     role-based access_level permissions at the database level, filters out irrelevant 
-    matches, and returns the cleanest chunks.)
+    matches, and returns the cleanest chunks.
     """
     # permission guard
     if allowed_levels is not None and len(allowed_levels) == 0:

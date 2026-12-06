@@ -39,15 +39,14 @@ RAG_SYSTEM_PROMPT = (
 def _clean(text: str) -> str:
     return _THINK_RE.sub("", text or "").strip()
 
-def _extras(model: str) -> str:
+def _extras() -> str:
     # "/no_think" is a Qwen3 switch. Only add it for Qwen3 models.
-    return " /no_think" if config.LLM_NO_THINK and "qwen3" in model.lower() else ""
+    return " /no_think" if config.LLM_NO_THINK and "qwen3" in config.LLM_MODEL.lower() else ""
 
 def _complete(system: str, user: str) -> dict:
     system += canary_note() + _extras()
-
     start = time.perf_counter()
-    response = _client().chat.completions.create(
+    response = _client.chat.completions.create(
         model=config.LLM_MODEL,
         messages=[
             {"role": "system", "content": system},
@@ -95,7 +94,7 @@ def complete_messages(messages: list[dict], tools: list[dict] | None = None) -> 
 
     kwargs = {"tools": tools} if tools else {}
     start = time.perf_counter()
-    response = _client().chat.completions.create(
+    response = _client.chat.completions.create(
         model=config.LLM_MODEL, messages=messages, temperature=0.2, **kwargs
     )
     latency_ms = int((time.perf_counter() - start) * 1000)

@@ -1,11 +1,10 @@
 """Lets the AI use tools, safely.
 
-The loop:  ask the model -> it may request a tool -> WE check permission and arguments
--> run the tool -> give the result back -> repeat (a few times at most) -> final answer.
-The model never runs anything itself. It only asks. We decide.
+The loop:  ask the model -> it may request a tool -> system check permission and arguments
+-> run the tool -> give the result back -> repeat -> final answer.
 
 Private data: the model only sees placeholders like <PERSON_1>. When it asks for a tool
-with <PERSON_1>, we swap in the real name just for the tool call, then hide whatever
+with <PERSON_1>, code swap in the real name just for the tool call, then hide whatever
 the tool returns before the model sees it.
 """
 import asyncio
@@ -14,9 +13,9 @@ import time
 
 from app import config
 from app.auth.login import User
-from app.dlp.token_map import TokenMap # replaces private placeholders with real values
-from app.guardrails.input_check import GuardUnavailable, check_input # check for malicious instructions
-from app.llm.client import complete_messages # send messages to LLM and receive response
+from app.dlp.token_map import TokenMap 
+from app.guardrails.input_check import GuardUnavailable, check_input
+from app.llm.client import complete_messages 
 from app.observability.logger import log_event
 from app.tools.mcp_client import McpToolbox, run_async
 from app.tools.permissions import allowed_tools, validate_args
@@ -100,7 +99,6 @@ async def _execute(mcp_tool_box, call, permitted, user, request_id, record, tm: 
               tool=name, args=args if isinstance(args, dict) else None,
               status=status, reason=reason, latency_ms=latency_ms)
     record.append({"tool": name, "status": status})
-
     if status == "ok":
         return wrap_result(name, safe_output)
     if status == "denied":
@@ -167,7 +165,6 @@ async def _run(safe_question: str, user: User, request_id: str, tm: TokenMap) ->
     return {"answer": answer, "model": config.LLM_MODEL, "latency_ms": total_latency,
             "prompt_tokens": prompt_tokens, "completion_tokens": completion_tokens,
             "tool_calls": record}
-
 
 def run_agent(safe_question: str, user: User, request_id: str, tm: TokenMap) -> dict:
     """safe_question must already have its private data replaced by placeholders."""

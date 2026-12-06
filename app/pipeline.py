@@ -35,10 +35,15 @@ class PipelineError(Exception):
 def _log_verdict(request_id: str, stage: str, verdict, **extra) -> None:
     """Record anything the guards noticed, including what the ML detector would have blocked."""
     if verdict.score > 0 or not verdict.allowed or verdict.shadow_flagged or verdict.ml_error:
-        log_event("guard", request_id=request_id, stage=stage, allowed=verdict.allowed,
-                  score=verdict.score, ml_score=verdict.ml_score,
-                  shadow_flagged=verdict.shadow_flagged, ml_error=verdict.ml_error,
-                  reasons=verdict.reasons, layer=verdict.layer, **extra)
+        log_event("guard", request_id=request_id, 
+                  stage=stage, 
+                  allowed=verdict.allowed,
+                  score=verdict.score, 
+                  ml_score=verdict.ml_score,
+                  shadow_flagged=verdict.shadow_flagged, 
+                  ml_error=verdict.ml_error,
+                  reasons=verdict.reasons, 
+                  layer=verdict.layer, **extra)
 
 def _guard_user_input(safe_q: str, user: User, request_id: str):
     """Returns the verdict (so callers can treat suspicious-but-allowed input with extra care)."""
@@ -62,6 +67,7 @@ def _cut(text: str, limit: int) ->str:
 def _deliver(request_id: str, result: dict, tm: TokenMap, user: User,
              source_texts: list[str] | None = None, out: OutputResult | None = None):
     """Returns (what this person may see, warnings, whether the answer was untouched)."""
+
     out = check_output(result["answer"], source_texts)
     if out.actions or out.warnings:
         log_event("guard", request_id=request_id, stage="output", user=user.username,
@@ -94,9 +100,7 @@ def ask_documents(question: str, user: User, request_id: str) -> dict:
     log_event("request", request_id=request_id, route="ask", user=user.username,
               role=user.role, allowed_levels=levels, question=safe_q, dlp=tm.counts())
     _guard_user_input(safe_q, user, request_id)
-
-    # Search with the original question (the embedding model runs locally),
-    # unless told otherwise. The permission filter runs inside the search.
+    # search the results in vector database
     search_text = question if config.EMBED_RAW_QUERY else safe_q
     try:
         pieces = retrieve(search_text, allowed_levels=levels)
@@ -107,8 +111,8 @@ def ask_documents(question: str, user: User, request_id: str) -> dict:
         raise PipelineError(502, "Search failed. Is Ollama running with nomic-embed-text?")
 
     # Second lock: forbidden pieces are removed again before anything reaches the model.
-    allowed = [piece for piece in pieces if piece["access_level"] in levels]
-    if len(allowed) != len(pieces):
+    allowed = [piece for piece in pieces if piece["access_level"] in levels] 
+    if len(allowed) != len(pieces): # check if there's a mismatch in the allowed list
         log_event("rbac_violation_blocked", request_id=request_id, user=user.username,
                   blocked=[p["id"] for p in pieces if p["access_level"] not in levels])
 
@@ -128,7 +132,7 @@ def ask_documents(question: str, user: User, request_id: str) -> dict:
         elif "document_quarantined" not in warnings:
             warnings.append("document_quarantined")
 
-    safe_pieces = [s for _, s in kept]
+    safe_pieces = [s for _, s in kept] # raw pieces "_" are not passed to the LLM 
     log_event("retrieval", request_id=request_id,
               chunk_ids=[piece["id"] for piece in safe_pieces],
               distances=[piece["distance"] for piece in safe_pieces], dlp=tm.counts())

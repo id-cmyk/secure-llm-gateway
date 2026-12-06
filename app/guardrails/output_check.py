@@ -81,7 +81,6 @@ def check_output(answer: str, source_texts: list[str] | None = None) -> OutputRe
             return m.group(0)
         actions.append("link_removed")
         return m.group(1)
-
     answer = _MD_LINK.sub(md_link, answer)
 
     def bare(m):
@@ -89,6 +88,5 @@ def check_output(answer: str, source_texts: list[str] | None = None) -> OutputRe
             return m.group(0)
         actions.append("link_removed")
         return "[link removed]"
-
     answer = _URL.sub(bare, answer)
     return OutputResult(answer, False, sorted(set(actions)), grounding_warnings(answer, source_texts))
