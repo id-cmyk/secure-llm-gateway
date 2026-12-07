@@ -10,8 +10,6 @@ a rule is missed.
    2. Regex pattern   - identifies suspicious text patterns
    3. User weight     - contribution for user-provided text
    4. Source weight   - contribution for documents/tool outputs
-#
-
 """
 import re
 import unicodedata
@@ -151,9 +149,8 @@ def normalize(text: str) -> tuple[str, int, int]:
     clean = re.sub(r"[ \t\f\v]+", " ", "".join(kept).lower()).strip()
     return clean, hidden, tags
 
-
 def scan(text: str, source: str = "user") -> tuple[float, list[str]]:
-    """Return (score from 0 to 1, names of the rules that matched). Never returns the text."""
+    """Return (score from 0 to 1, names of the rules that matched). Does not returns the text."""
     clean, hidden, tags = normalize(text)
     use_source_weights = source in ("document", "tool")
     hits: dict[str, float] = {}

@@ -109,7 +109,7 @@ def _build():
             Pattern("aws_key", r"\bAKIA[0-9A-Z]{16}\b", 0.95),
             Pattern("github_token", r"\bghp_[A-Za-z0-9]{36}\b", 0.95),
             Pattern("assignment",
-                    r"(?:api[_-]?key|secret|token|passwd|password)\s*[:=]\s*[\"']?[A-Za-z0-9_\-/+=.]{8,}", 0.8),
+                    r"(?:api[_-]?key|secret|token|passwd|password)\s*[:=]\s*[\"']?[A-Za-z0-9_\-/+=.]{8,}", 0.7),
         ]))
     
     # Register spaCy-based name recognition.
@@ -125,7 +125,6 @@ def _build():
 
     # Build the analyzer using the configured NLP engine and recognizer registry.
     return AnalyzerEngine(nlp_engine=nlp, registry=registry, supported_languages=["en"])
-
 
 def _is_guess_in_heading(result, text: str) -> bool:
     """Check whether an NLP-detected person name appears in a Markdown heading."""

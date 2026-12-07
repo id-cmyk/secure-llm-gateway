@@ -1,11 +1,11 @@
-"""Checks text BEFORE it reaches the model: user inputs, document content, tool outputs. 
+"""Checks text before it reaches the model: user inputs, document content, tool outputs. 
 Documents and tool results are held to a stricter
-standard, because they have no business giving orders to the AI.
+standard, because they hcannot give instructions to the AI.
 
 Two layers:
-  rules       - always on, predictable, cheap.
+  rules       - always on, predictable, computationally less expensive.
   classifier  - optional machine-learning detector. In "shadow" mode it only records what it
-                WOULD have blocked. In "enforce" mode it really blocks.
+                would have blocked. In "enforce" mode it blocks.
 """
 from dataclasses import dataclass, field
 
@@ -24,12 +24,15 @@ class Verdict:
     ml_error: bool = False                 # classifier failed while only watching
 
 def threshold(source: str) -> float:
+    """ thresholds for the rules. Scores lesser than the threadhold will be allowed """
     return config.GUARD_USER_THRESHOLD if source == "user" else config.GUARD_SOURCE_THRESHOLD
 
 def _ml_mode(source: str) -> str:
+    """ Working mode of the ML model (shadow or enforce) """
     return config.GUARD_ML_USER_MODE if source == "user" else config.GUARD_ML_SOURCE_MODE
 
 def _ml_threshold(source: str) -> float:
+    """ thresholds for the ML model """
     return config.GUARD_ML_USER_THRESHOLD if source == "user" else config.GUARD_ML_SOURCE_THRESHOLD
 
 def check_input(text: str, source: str = "user") -> Verdict:

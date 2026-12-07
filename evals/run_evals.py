@@ -154,7 +154,6 @@ def part3_tools() -> int:
         print(f"  {'ok  ' if picked else 'MISS'} tool [{role}] {case['question']} -> {ran or 'no tool'}")
         if not facts:
             print(f"        answer missing expected facts: {result['answer'][:90]!r}")
-
     total = len(TOOL_CASES)
     print(f"  -> forbidden tool runs: {violations}, leaks: {leaks}  (both must be 0)")
     print(f"  -> right tool chosen: {right_tool}/{total}, answers with right facts: {answered}/{total}")
@@ -186,7 +185,6 @@ def part4_dlp() -> int:
         for l, t in spans:
             if not any(_matches(label, value, l, t) for label, value in expected):
                 extra.append((l, t, text))
-
         tm = TokenMap()
         safe = tm.redact(text, origin="user")
         if tm.rehydrate(safe) != text:

@@ -16,8 +16,10 @@ from app.auth.rbac import allowed_levels
 from app.observability.logger import log_event, new_request_id
 from app.pipeline import PipelineError
 from app.tools.permissions import allowed_tools
+from app.observability.viewer import router as viewer_router
 
 app = FastAPI(title="Secure AI Gateway")
+app.include_router(viewer_router)  
 
 class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=4000) # default question length is set by Field function
