@@ -1,6 +1,9 @@
-# Secure AI Gateway: Project Report
+# Secure AI Gateway
 
 A security-focused gateway that sits in front of an open-source language model, so a company can let people ask questions about internal documents and tools without leaking data or being tricked into misbehaving.
+
+## Architecture overview
+![Secure AI Gateway Architecture](docs/images/secure-ai-gateway-architecture.png)
 
 | | |
 |---|---|
@@ -17,15 +20,15 @@ Every question goes through the same eight steps. The model is the middle step, 
 ```mermaid
 flowchart TD
     C["Client"] --> A["1 Login and role<br/>JWT + RBAC"]
-    A --> D["2 Hide private data<br/>Presidio + spaCy"]
-    D --> G["3 Attack check<br/>rules + optional classifier"]
-    G --> S["4a Document search<br/>nomic-embed-text + ChromaDB"]
-    G --> T["4b Tool agent<br/>MCP, 3 read-only tools"]
-    S --> X["5 Scan sources<br/>drop poisoned pieces"]
+    A --> D["2. Hide private data<br/>Presidio + spaCy"]
+    D --> G["3. Attack check<br/>rules + optional classifier"]
+    G --> S["4a. Document search<br/>nomic-embed-text + ChromaDB"]
+    G --> T["4b. Tool agent<br/>MCP, 3 read-only tools"]
+    S --> X["5. Scan sources<br/>drop poisoned pieces"]
     T --> X
-    X --> M["6 Model<br/>qwen3:1.7b via Ollama"]
-    M --> O["7 Check the answer<br/>canary, links, numbers"]
-    O --> R["8 Reveal and log<br/>real values only if allowed"]
+    X --> M["6. Model<br/>qwen3:1.7b via Ollama"]
+    M --> O["7. Check the answer<br/>canary, links, numbers"]
+    O --> R["8. Reveal and log<br/>real values only if allowed"]
 ```
 
 | Endpoint | Purpose |
