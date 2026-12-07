@@ -138,9 +138,9 @@ The gateway was validated locally through an internal observability dashboard ac
 
 #### Dashboard Highlights
 
-| Blocked Jailbreak & Shadow Flag Overview | Trace Inspection (DLP & Guard Events) |
+| Blocked Jailbreak | Trace Inspection |
 | :---: | :---: |
-| ![Dashboard Outcomes](docs/images/screenshots/guardrail_blocked_for_guest.png) | ![Trace Inspection](docs/images/screenshots/classifier_flag_guest_tools.png) |
+| ![Dashboard Outcomes](docs/images/screenshots/guardrail_blocked_for_guest.png) | ![Trace Inspection](docs/images/screenshots/rule_blocked.png) |
 #### Representative Trace Logs
 
 <details>
