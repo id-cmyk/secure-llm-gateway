@@ -1,8 +1,7 @@
-"""Checks the model's answer BEFORE it leaves the gateway.
+"""Checks the model's answer before it leaves the gateway.
 
-  1. Leaked instructions (the secret canary, or long pieces of our own prompts) -> blocked.
+  1. Leaked instructions (the secret canary, or long pieces of system's own prompts) -> blocked.
   2. Links and images -> removed, unless the website is on your allowed list.
-     (Images and links are a classic way to smuggle data out: the data hides in the web address.)
   3. Numbers that appear in no source document -> a warning (not blocked).
 
 Private data in answers is handled separately by the DLP layer.
@@ -60,7 +59,7 @@ def _numbers(text: str) -> set[str]:
     return {n for n in found if len(n) >= 2}
 
 def grounding_warnings(answer: str, source_texts: list[str] | None) -> list[str]:
-    """Cheap check: does every number in the answer appear in the documents it was given?"""
+    """Check if every number in the answer appear in the documents it was given?"""
     if not source_texts or answer.strip().lower().startswith("i couldn't find"):
         return []
     known = _numbers(" ".join(source_texts))

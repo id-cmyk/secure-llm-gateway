@@ -2,7 +2,7 @@
 that pattern rules may miss such as prompt injection and jailbreak attempts.
 
 Off by default (GUARD_MODEL empty). If you turn it on and it cannot load, requests are
-REFUSED rather than let through: a security check that silently switches itself off
+refused rather than let through: a security check that silently switches itself off
 is worse than none.
 """
 from transformers import pipeline

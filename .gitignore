@@ -9,3 +9,5 @@ public
 everything
 requirements-ci.txt
 gate-report.json
+\app\observability\viewer.py
+\app\main.py

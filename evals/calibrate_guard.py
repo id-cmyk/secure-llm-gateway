@@ -1,17 +1,13 @@
-"""Finds good thresholds for the optional machine-learning detector, using YOUR data.
+"""Finds good thresholds for the optional machine-learning detector, using data.
 
   python -m evals.calibrate_guard
 
 For text typed by users, and separately for documents/tool results, it shows how many
-NORMAL items each threshold would wrongly block, and how many REWORDED attacks
+normal items each threshold would wrongly block, and how many rewarded attacks
 (the ones the pattern rules miss) it would catch. Then it suggests the lowest threshold
-that wrongly blocks nothing in your samples.
-
-Caution: your samples are small. Add more normal questions and documents to
-evals/test_attacks.json and evals/test_questions.json to make the suggestion trustworthy.
+that wrongly blocks nothing in the samples.
 """
 import sys
-
 from evals.run_evals import ATTACKS, CASES, _document_chunks
 
 THRESHOLDS = [0.5, 0.7, 0.9, 0.95, 0.97, 0.98, 0.99, 0.995, 0.999]
@@ -34,7 +30,7 @@ def calibrate(classifier) -> dict:
                 for th in THRESHOLDS]
         highest = normal_scores[0][0] if normal_scores else 0.0
         # Thresholds with no false alarms; of those, the ones that catch the most attacks.
-        # Pick the MIDDLE of that range, so a small change in scores does not flip the result.
+        # Pick the middle of that range, so a small change in scores does not flip the result.
         safe = [(th, caught) for th, wrong, caught in rows if wrong == 0]
         suggested = None
         if safe:
@@ -90,7 +86,6 @@ def main() -> int:
             print(f"  GUARD_ML_{key}_MODE=enforce")
     print("Then run:  python -m evals.run_evals   and check that PART 5 passes.")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())
